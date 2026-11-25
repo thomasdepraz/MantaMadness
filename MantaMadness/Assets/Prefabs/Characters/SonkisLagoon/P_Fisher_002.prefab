@@ -136,37 +136,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playSequenceOnBeat: 1
-  playSequenceOnEnable: 1
+  playSequenceOnEnable: 0
   tweenSteps:
-  - animatePosition: 1
-    animateRotation: 1
-    animateScale: 1
-    position: {x: 0, y: 0, z: 0}
-    positionUseLocal: 0
-    positionRelative: 0
-    rotation: {x: 0, y: 0, z: 10}
-    rotationUseLocal: 1
-    rotationRelative: 1
-    scale: {x: 0.6, y: 1, z: 1}
-    duration: 0
-    delay: 0
-    ease: 12
   - animatePosition: 0
     animateRotation: 1
     animateScale: 1
     position: {x: 0, y: 0, z: 0}
     positionUseLocal: 0
     positionRelative: 0
-    rotation: {x: 0, y: 0, z: -20}
+    rotation: {x: 0, y: 0, z: 20}
     rotationUseLocal: 1
     rotationRelative: 1
-    scale: {x: 1, y: 0.6, z: 1}
+    scale: {x: 0.6, y: 1.4, z: 0.6}
     duration: 0
     delay: 0
-    ease: 12
+    ease: 18
   sequenceLoops: -1
   sequenceLoopType: 1
-  beatSequenceType: 0
+  beatSequenceType: 1
+  useUnscaledTime: 0
+  skipCull: 0
 --- !u!1 &2483646469650343359
 GameObject:
   m_ObjectHideFlags: 0
@@ -194,7 +183,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2483646469650343359}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.023194514, y: -0.94094104, z: -0.16804487, w: -0.29300672}
+  m_LocalRotation: {x: -0.023194183, y: 0.9409411, z: 0.1680449, w: 0.29300657}
   m_LocalPosition: {x: -1.8080009, y: -0.76900005, z: 2.567003}
   m_LocalScale: {x: 0.36000004, y: 0.35999998, z: 0.35999998}
   m_ConstrainProportionsScale: 0
@@ -497,6 +486,7 @@ MonoBehaviour:
   dialogStates: []
   npcState: 0
   dialogIndex: 0
+  signal: {fileID: 0}
 --- !u!65 &8996276297858711677
 BoxCollider:
   m_ObjectHideFlags: 0

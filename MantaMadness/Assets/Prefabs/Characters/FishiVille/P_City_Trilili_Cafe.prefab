@@ -83,7 +83,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7507558881761483003}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.32841778, y: -0.6270608, z: -0.62471277, w: -0.3296522}
+  m_LocalRotation: {x: 0.32933974, y: -0.6265769, z: -0.624221, w: -0.33058268}
   m_LocalPosition: {x: -0.0067647183, y: 0, z: 0.004653826}
   m_LocalScale: {x: 3.7244015, y: 3.7243998, z: 3.7244015}
   m_ConstrainProportionsScale: 1
@@ -264,13 +264,54 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5697924669111933619, guid: 561d6b2c7213df742835c7ca4034e56a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3483779418198624909}
   m_SourcePrefab: {fileID: 100100000, guid: 561d6b2c7213df742835c7ca4034e56a, type: 3}
 --- !u!4 &6047988120454962763 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8178561334983955024, guid: 561d6b2c7213df742835c7ca4034e56a, type: 3}
   m_PrefabInstance: {fileID: 2481152532629851163}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7889685705866909352 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5697924669111933619, guid: 561d6b2c7213df742835c7ca4034e56a, type: 3}
+  m_PrefabInstance: {fileID: 2481152532629851163}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3483779418198624909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7889685705866909352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 717a531579871904c99669597fb16e81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playSequenceOnBeat: 1
+  playSequenceOnEnable: 0
+  tweenSteps:
+  - animatePosition: 0
+    animateRotation: 1
+    animateScale: 1
+    position: {x: 0, y: 0, z: 0}
+    positionUseLocal: 0
+    positionRelative: 0
+    rotation: {x: 0, y: 0, z: 20}
+    rotationUseLocal: 1
+    rotationRelative: 1
+    scale: {x: 0.6, y: 1.4, z: 0.6}
+    duration: 0
+    delay: 0
+    ease: 18
+  sequenceLoops: -1
+  sequenceLoopType: 1
+  beatSequenceType: 1
+  useUnscaledTime: 0
+  skipCull: 0
 --- !u!1001 &4691864849555011436
 PrefabInstance:
   m_ObjectHideFlags: 0

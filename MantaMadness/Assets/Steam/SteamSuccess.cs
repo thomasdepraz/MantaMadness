@@ -36,6 +36,7 @@ public enum SteamSuccessEnum
     ACH_EVENT_BACKROOM,
     ACH_EVENT_WHY,
     ACH_EVENT_WHYEND,
+    ACH_ABILITY_FINAL,
 }
 
 public class SteamSuccess : MonoBehaviour, IDataPersistence
@@ -104,6 +105,8 @@ public class SteamSuccess : MonoBehaviour, IDataPersistence
         UnlockIf(player.dynamoAbility, SteamSuccessEnum.ACH_ABILITY_DYNAMO);
         UnlockIf(player.alienAntennasAbility, SteamSuccessEnum.ACH_ABILITY_ALIEN);
         UnlockIf(player.lavaResistanceAbility, SteamSuccessEnum.ACH_ABILITY_LAVARESIST);
+        UnlockIf(player.reaverAbility, SteamSuccessEnum.ACH_ABILITY_REAVER);
+        UnlockIf(player.finalAbility, SteamSuccessEnum.ACH_ABILITY_FINAL);
 
         //Special Events
         //UnlockIf(CoinManager.Instance.PickupCoinCount == 38, SteamSuccessEnum.ACH_EVENT_JOVIAL);

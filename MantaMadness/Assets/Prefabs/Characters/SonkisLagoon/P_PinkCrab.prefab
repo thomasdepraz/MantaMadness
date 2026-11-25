@@ -305,6 +305,8 @@ MonoBehaviour:
   sequenceLoops: -1
   sequenceLoopType: 1
   beatSequenceType: 1
+  useUnscaledTime: 0
+  skipCull: 0
 --- !u!1 &7844557909209982141 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8009987137999418058, guid: 2e0736ae0aa087949acdb4ce2f790720, type: 3}
@@ -341,6 +343,8 @@ MonoBehaviour:
   sequenceLoops: -1
   sequenceLoopType: 1
   beatSequenceType: 0
+  useUnscaledTime: 0
+  skipCull: 0
 --- !u!1 &8517752817673662479 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8485173162082002552, guid: 2e0736ae0aa087949acdb4ce2f790720, type: 3}
@@ -364,6 +368,8 @@ MonoBehaviour:
   sequenceLoops: 0
   sequenceLoopType: 0
   beatSequenceType: 0
+  useUnscaledTime: 0
+  skipCull: 0
 --- !u!1001 &8682181813197271016
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -541,12 +547,20 @@ PrefabInstance:
       value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
+      propertyPath: beatSequenceType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
+      propertyPath: sequenceLoopType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
       propertyPath: playSequenceOnBeat
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
       propertyPath: tweenSteps.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
       propertyPath: tweenSteps.Array.data[0].ease

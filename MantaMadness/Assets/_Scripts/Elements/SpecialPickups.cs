@@ -104,6 +104,8 @@ public class SpecialPickups : MonoBehaviour, IDataPersistence
         else
             data.specialPickups.Add(specialPickupName, true);
 
+        DataPersistenceManager.Instance.SaveGame();
+
         UIInventoryManager.Instance.UpdateInventory();
 
         if (NpcName != null && NpcUpdateState != 0)

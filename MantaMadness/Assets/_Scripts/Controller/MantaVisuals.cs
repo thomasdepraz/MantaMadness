@@ -76,6 +76,7 @@ public class MantaVisuals : MonoBehaviour
     public SkinnedMeshRenderer reaverVisual;
     public SkinnedMeshRenderer[] catVisual;
     public SkinnedMeshRenderer[] dynamoVisual;
+    public SkinnedMeshRenderer[] finalVisual;
     public Material[] playerMat;
     public Material lavaResistMat;
     public UnityEngine.GameObject playerMantaTrueBody;
@@ -675,7 +676,7 @@ public class MantaVisuals : MonoBehaviour
             particle.Stop();
         }
 
-        reaverJumpParticle.Play();
+        //reaverJumpParticle.Play();
     }
 
     private void SetReaverVisualRotation(ReaverBoost reaver, bool instant)
@@ -772,7 +773,7 @@ public class MantaVisuals : MonoBehaviour
     public void UpdateAbilityVisuals()
     {
         //DOUBLE JUMP ABILITY VISUAL
-        if(Game.Instance.player.doubleJumpAbility == true)
+        if(Game.Instance.player.doubleJumpAbility == true && Game.Instance.player.finalAbility == false)
         {
             doubleJumpGlassesVisual.enabled = true;
         }
@@ -802,12 +803,14 @@ public class MantaVisuals : MonoBehaviour
         }
 
         //GRIND ABILITY VISUAL
-        if (Game.Instance.player.grindAbility== true)
+        if (Game.Instance.player.grindAbility == true && Game.Instance.player.finalAbility == false)
         {
+
             grindVisual.enabled = true;
         }
         else
         {
+            Debug.Log("Final ability lors de ce reset des visuals est" + Game.Instance.player.finalAbility);
             grindVisual.enabled = false;
         }
 
@@ -852,8 +855,23 @@ public class MantaVisuals : MonoBehaviour
             }
         }
 
-        //SUNSCREEN ABILITY
-        ResetPlayerMat();
+        if(Game.Instance.player.finalAbility == true)
+        {
+            foreach(var visual in finalVisual)
+            {
+                visual.enabled = true;
+            }
+        }
+        else
+        {
+            foreach (var visual in finalVisual)
+            {
+                visual.enabled = false;
+            }
+        }
+
+            //SUNSCREEN ABILITY
+            ResetPlayerMat();
     }
 
     public void UpdateAnimatorRatio(float value, float ratio, int id)

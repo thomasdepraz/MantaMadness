@@ -43,6 +43,7 @@ public enum ControllerAbility
     CAT,
     DYNAMO,
     REAVER,
+    FINAL,
 }
 
 public enum DeathType
@@ -174,6 +175,8 @@ public class SimpleController : MonoBehaviour, IDataPersistence
     [SerializeField] public bool catAbility { get; private set; }
     [SerializeField] public bool dynamoAbility { get; private set; }
     [SerializeField] public bool reaverAbility { get; private set; }
+
+    [SerializeField] public bool finalAbility { get; private set; }
 
     [Header("Ledge Grab")]
     [SerializeField] private float ledgeHeight = 1.5f;
@@ -445,6 +448,7 @@ public class SimpleController : MonoBehaviour, IDataPersistence
         catAbility = data.cat;
         dynamoAbility = data.dynamo;
         reaverAbility = data.reaver;
+        finalAbility = data.final;
     }
 
     public void SaveData(ref GameData data)
@@ -458,6 +462,7 @@ public class SimpleController : MonoBehaviour, IDataPersistence
         data.cat = catAbility;
         data.dynamo = dynamoAbility;
         data.reaver = reaverAbility;
+        data.final = finalAbility;
     }
 
     private void OnStateEnter(ControllerState newState)
@@ -659,7 +664,7 @@ public class SimpleController : MonoBehaviour, IDataPersistence
                 if (doubleJumpAbility)
                 {
                     //Default in - air jump
-                    if (jumpCount <= 1)
+                    if (jumpCount <= 1 || finalAbility == true)
                     {
                         if (electricBehaviour != null && electricBehaviour.IsCharged)
                         {
@@ -668,6 +673,7 @@ public class SimpleController : MonoBehaviour, IDataPersistence
                         }
 
                         AirDash(controllerData.doubleJumpForwardForce, controllerData.doubleJumpUpForce);
+                        ResetAirSpin();
                     }
                 }
             }
@@ -678,7 +684,7 @@ public class SimpleController : MonoBehaviour, IDataPersistence
                     if (doubleJumpAbility)
                     {
                         //Default in - air jump
-                        if (jumpCount <= 1)
+                        if (jumpCount <= 1 || finalAbility == true)
                         {
                             {
                                 currentActionWindow.Success(ActionWindowResult.Jump);
@@ -781,7 +787,15 @@ public class SimpleController : MonoBehaviour, IDataPersistence
             transform.forward = new Vector3(targetDashDirection.x, 0, targetDashDirection.z);
             rb.linearVelocity = targetDashDirection * HorizontalVelocity.magnitude;
 
-            rb.AddForce(targetDashDirection * controllerData.targetBoostFactor, ForceMode.VelocityChange);
+            if(finalAbility == false)
+            {
+                rb.AddForce(targetDashDirection * controllerData.targetBoostFactor, ForceMode.VelocityChange);
+            }
+            else
+            {
+                rb.AddForce(targetDashDirection * controllerData.targetBoostFactor * 2, ForceMode.VelocityChange);
+            }
+
 
             if (jumpRoutine != null)
                 StopCoroutine(jumpRoutine);
@@ -802,7 +816,15 @@ public class SimpleController : MonoBehaviour, IDataPersistence
             ComboManager.Instance.AddComboAction(ComboID.Jump);
 
             rb.linearVelocity = moveDir * HorizontalVelocity.magnitude;
-            rb.AddForce((NormalContainer.up * jumpUpForce /* forceMultiplier*/) + (NormalContainer.forward * jumpForwardForce /* forceMultiplier*/), ForceMode.VelocityChange);
+            if (finalAbility == false)
+            {
+                rb.AddForce((NormalContainer.up * jumpUpForce * 2 /* forceMultiplier*/) + (NormalContainer.forward * jumpForwardForce * 2/* forceMultiplier*/), ForceMode.VelocityChange);
+            }
+            else
+            {
+                rb.AddForce((NormalContainer.up * jumpUpForce /* forceMultiplier*/) + (NormalContainer.forward * jumpForwardForce /* forceMultiplier*/), ForceMode.VelocityChange);
+            }
+         
             rb.linearDamping = controllerData.jumpDamping;
 
             if (jumpRoutine != null)
@@ -2547,6 +2569,9 @@ public class SimpleController : MonoBehaviour, IDataPersistence
                 case ControllerAbility.REAVER:
                     reaverAbility = true;
                     break;
+                case ControllerAbility.FINAL:
+                    finalAbility = true;
+                    break;
                 default:
                     break;
         }
@@ -3901,6 +3926,7 @@ public class SimpleController : MonoBehaviour, IDataPersistence
             catAbility = true;
             dynamoAbility = true;
             reaverAbility = true;
+            finalAbility = true;
         }
         else
         {
@@ -3913,6 +3939,7 @@ public class SimpleController : MonoBehaviour, IDataPersistence
             catAbility = false;
             dynamoAbility = false;
             reaverAbility = false;
+            finalAbility = false;
         }
         updateEquipmentVisual?.Invoke();
     }

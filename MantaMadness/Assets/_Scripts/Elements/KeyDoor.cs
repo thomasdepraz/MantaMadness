@@ -34,6 +34,13 @@ public class KeyDoor : MonoBehaviour, IDataPersistence
 
     [SerializeField] private TextMeshProUGUI priceText;
 
+    [SerializeField] private float checkInterval;
+    [SerializeField] private Transform center;
+    [SerializeField] private Vector3 size;
+    [SerializeField] private LayerMask playerLayer;
+
+    public bool isSpecialCheck = false;
+
     public void LoadData(GameData data)
     {
         data.doorsOpened.TryGetValue(doorID, out isOpen);
@@ -56,15 +63,18 @@ public class KeyDoor : MonoBehaviour, IDataPersistence
 
     private void Start()
     {
-        relay.HitCollision += OnPlayerTouchDoor;
+        if (!isSpecialCheck)
+        {
+            relay.HitCollision += OnPlayerTouchDoor;
+        }
 
         keyVisual.SetActive(false);
 
-        if(doorType == DoorType.Clam)
+        if (doorType == DoorType.Clam)
         {
             SetClamPriceText();
         }
-        else if(doorType == DoorType.Sun)
+        else if (doorType == DoorType.Sun)
         {
             SetSunPriceText();
         }
@@ -72,12 +82,15 @@ public class KeyDoor : MonoBehaviour, IDataPersistence
 
     private void OnDisable()
     {
-        relay.HitCollision -= OnPlayerTouchDoor;
+        if (!isSpecialCheck)
+        {
+            relay.HitCollision -= OnPlayerTouchDoor;
+        }
     }
 
     private void OnPlayerTouchDoor(SimpleController player)
     {
-        if(doorType == DoorType.Key)
+        if (doorType == DoorType.Key)
         {
             if (HasKey() && !isOpen)
             {
@@ -89,7 +102,7 @@ public class KeyDoor : MonoBehaviour, IDataPersistence
             }
         }
 
-        else if(doorType == DoorType.Clam)
+        else if (doorType == DoorType.Clam)
         {
             if (CoinManager.Instance.ClamCollectibleCount >= requiredClamAmount)
             {
@@ -104,7 +117,7 @@ public class KeyDoor : MonoBehaviour, IDataPersistence
 
         else if (doorType == DoorType.Sun)
         {
-            if(CoinManager.Instance.PickupCoinCount >= requiredSunAmount)
+            if (CoinManager.Instance.PickupCoinCount >= requiredSunAmount)
             {
                 OpenDoor();
             }
@@ -225,4 +238,51 @@ public class KeyDoor : MonoBehaviour, IDataPersistence
     {
         priceText.text = requiredSunAmount.ToString() + " Johnnies";
     }
+
+    private void OnEnable()
+    {
+        if (isSpecialCheck)
+        {
+            StartCoroutine(CheckRoutine());
+        }
+    }
+    private IEnumerator CheckRoutine()
+    {
+
+        Check();
+
+        WaitForSeconds wait = new WaitForSeconds(checkInterval);
+
+        while (true)
+        {
+            yield return wait;
+            Check();
+        }
+    }
+
+    public void Check()
+    {
+        bool isInTunnel = Physics.CheckBox(center.position, size / 2f, center.rotation, playerLayer);
+
+        if (isInTunnel && isOpen == false)
+        {
+            OnPlayerTouchDoor(Game.Instance.player);
+        }
+    }
+
+#if UNITY_EDITOR
+    private void OnDrawGizmos()
+    {
+        if (center == null)
+            return;
+
+        Gizmos.matrix = Matrix4x4.TRS(
+            center.position,
+            center.rotation,
+            Vector3.one
+        );
+
+        Gizmos.DrawWireCube(Vector3.zero, size);
+    }
+#endif
 }

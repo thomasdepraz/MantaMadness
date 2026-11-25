@@ -65,6 +65,7 @@ public class GameData
     public bool cat;
     public bool dynamo;
     public bool reaver;
+    public bool final;
 
     //End Game Active
     public int endPortalState;
@@ -114,6 +115,7 @@ public class GameData
         cat = false;
         dynamo = false;
         reaver = false;
+        final = false;
 
     }
 }

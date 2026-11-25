@@ -23,6 +23,7 @@ public enum CollectibleArea
     BACKROOM,
     ICELEVEL,
     FINALBRIDGE,
+    THEEND,
 }
 public class CollectibleAreaRegistry : MonoBehaviour, IDataPersistence
 {

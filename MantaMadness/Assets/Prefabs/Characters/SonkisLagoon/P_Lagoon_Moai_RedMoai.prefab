@@ -143,29 +143,18 @@ MonoBehaviour:
     position: {x: 0, y: 0, z: 0}
     positionUseLocal: 0
     positionRelative: 0
-    rotation: {x: 0, y: 0, z: 30}
+    rotation: {x: 0, y: 0, z: 20}
     rotationUseLocal: 1
     rotationRelative: 1
-    scale: {x: 0.5, y: 1, z: 1}
+    scale: {x: 0.6, y: 1.4, z: 0.6}
     duration: 0
     delay: 0
-    ease: 27
-  - animatePosition: 0
-    animateRotation: 1
-    animateScale: 1
-    position: {x: 0, y: 0, z: 0}
-    positionUseLocal: 0
-    positionRelative: 0
-    rotation: {x: 0, y: 0, z: -30}
-    rotationUseLocal: 1
-    rotationRelative: 1
-    scale: {x: 1, y: 0.5, z: 1}
-    duration: 0
-    delay: 0
-    ease: 27
+    ease: 18
   sequenceLoops: -1
-  sequenceLoopType: 0
-  beatSequenceType: 0
+  sequenceLoopType: 1
+  beatSequenceType: 1
+  useUnscaledTime: 0
+  skipCull: 0
 --- !u!1 &7066472234245644803
 GameObject:
   m_ObjectHideFlags: 0
@@ -429,12 +418,20 @@ PrefabInstance:
       value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
+      propertyPath: beatSequenceType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
+      propertyPath: sequenceLoopType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
       propertyPath: playSequenceOnBeat
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
       propertyPath: tweenSteps.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
       propertyPath: tweenSteps.Array.data[0].ease

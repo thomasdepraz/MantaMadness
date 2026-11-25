@@ -113,7 +113,6 @@ GameObject:
   - component: {fileID: 263921876047120458}
   - component: {fileID: 1378759034885088316}
   - component: {fileID: 5139947852958314478}
-  - component: {fileID: 8218855508005972403}
   m_Layer: 0
   m_Name: QuestVisual
   m_TagString: Untagged
@@ -190,24 +189,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8218855508005972403
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7599692274841081654}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 717a531579871904c99669597fb16e81, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playSequenceOnBeat: 0
-  playSequenceOnEnable: 0
-  tweenSteps: []
-  sequenceLoops: 0
-  sequenceLoopType: 0
-  beatSequenceType: 0
 --- !u!1 &7745814417997729893
 GameObject:
   m_ObjectHideFlags: 0
@@ -563,29 +544,18 @@ MonoBehaviour:
     position: {x: 0, y: 0, z: 0}
     positionUseLocal: 0
     positionRelative: 0
-    rotation: {x: 0, y: 0, z: 30}
+    rotation: {x: 0, y: 0, z: 20}
     rotationUseLocal: 1
     rotationRelative: 1
-    scale: {x: 0.5, y: 1, z: 1}
+    scale: {x: 0.6, y: 1.4, z: 0.6}
     duration: 0
     delay: 0
-    ease: 27
-  - animatePosition: 0
-    animateRotation: 1
-    animateScale: 1
-    position: {x: 0, y: 0, z: 0}
-    positionUseLocal: 0
-    positionRelative: 0
-    rotation: {x: 0, y: 0, z: -30}
-    rotationUseLocal: 1
-    rotationRelative: 1
-    scale: {x: 1, y: 0.5, z: 1}
-    duration: 0
-    delay: 0
-    ease: 27
+    ease: 18
   sequenceLoops: -1
-  sequenceLoopType: 0
-  beatSequenceType: 0
+  sequenceLoopType: 1
+  beatSequenceType: 1
+  useUnscaledTime: 0
+  skipCull: 0
 --- !u!4 &5640283670349199137 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 540f8858d9d639349adfeb8c782ed1f0, type: 3}
@@ -752,12 +722,20 @@ PrefabInstance:
       value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
+      propertyPath: beatSequenceType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
+      propertyPath: sequenceLoopType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
       propertyPath: playSequenceOnBeat
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
       propertyPath: tweenSteps.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8055244062527630019, guid: c8e5d20054b62664d96995087d01b9c2, type: 3}
       propertyPath: tweenSteps.Array.data[0].ease
