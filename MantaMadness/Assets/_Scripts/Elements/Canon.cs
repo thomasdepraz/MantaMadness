@@ -2,6 +2,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 using System.Collections;
 using DG.Tweening;
+using FMODUnity;
 
 public enum CanonType
 {
@@ -37,6 +38,9 @@ public class Canon : MonoBehaviour
 
     private Coroutine launchRoutine;
 
+    [SerializeField] protected EventReference canonEnterSFX;
+    [SerializeField] protected EventReference canonShootSFX;
+
     protected void Start()
     {
         targetCam.enabled = false;
@@ -48,6 +52,8 @@ public class Canon : MonoBehaviour
         player.StopByTargetImpact(target.gameObject);
         targetCam.enabled = true;
         canonMain.transform.DOScale(canonMainChargeScale, 1.2f).SetEase(Ease.InBounce);
+
+        RuntimeManager.PlayOneShot(canonEnterSFX, transform.position);
         //LockPlayer + make invisible
 
         //Play sound enter canon
@@ -55,7 +61,9 @@ public class Canon : MonoBehaviour
         //Play particle
         yield return new WaitForSeconds(1.2f);
 
-        if(canonType == CanonType.Shooter)
+        RuntimeManager.PlayOneShot(canonShootSFX, transform.position);
+
+        if (canonType == CanonType.Shooter)
         {
             canonMain.transform.DOScale(canonMainShootScale, 0.25f).SetEase(Ease.OutBounce);
             player.togglePlayerBodyVisual(true);

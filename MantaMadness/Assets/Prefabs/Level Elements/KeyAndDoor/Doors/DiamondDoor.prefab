@@ -317,6 +317,7 @@ MonoBehaviour:
   doorID: DIAMOND_DOOR_001
   requiredPickupName: DIAMOND_KEY
   requiredClamAmount: 0
+  requiredSunAmount: 0
   deactivateOnOpen:
   - {fileID: 5709805115445242995}
   - {fileID: 5532182878157107849}
@@ -335,7 +336,28 @@ MonoBehaviour:
   lockPosition: {fileID: 9152710370110962283}
   particles: {fileID: 6784357694261918560}
   doorType: 1
-  clamText: {fileID: 0}
+  priceText: {fileID: 0}
+  checkInterval: 0
+  center: {fileID: 0}
+  size: {x: 0, y: 0, z: 0}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  keySpawnSFX:
+    Guid:
+      Data1: 1422385336
+      Data2: 1118029316
+      Data3: 2146556814
+      Data4: -2084176537
+    Path: event:/Sfx/InGame/Stingers/Stinger_Door_KeyAppear
+  keyExplosionSFX:
+    Guid:
+      Data1: 1851743997
+      Data2: 1106947047
+      Data3: -1567129440
+      Data4: -655482981
+    Path: event:/Sfx/InGame/World/Enviro/Env_Door_KeyExplode
+  isSpecialCheck: 0
 --- !u!95 &2373487852993860298
 Animator:
   serializedVersion: 7

@@ -1,5 +1,6 @@
 using DG.Tweening;
 using UnityEngine;
+using FMODUnity;
 
 public class AlienLaserBeam : MonoBehaviour
 {
@@ -26,6 +27,8 @@ public class AlienLaserBeam : MonoBehaviour
     protected Vector3 laserChargeDecalOriginalScale;
 
     private const float MIN_SCALE_Y = 0.01f;
+
+    [SerializeField] protected EventReference laserBeamSFX;
 
     protected virtual void Start()
     {
@@ -175,6 +178,8 @@ public class AlienLaserBeam : MonoBehaviour
 
         laserBeam.transform.DOKill();
         laserBeam.SetActive(true);
+
+        RuntimeManager.PlayOneShot(laserBeamSFX, transform.position);
 
         laserBeam.transform.localScale = new Vector3(
             laserBeamOriginalScale.x,

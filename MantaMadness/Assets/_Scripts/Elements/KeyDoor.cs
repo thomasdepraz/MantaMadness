@@ -1,4 +1,5 @@
 using DG.Tweening;
+using FMODUnity;
 using System.Collections;
 using TMPro;
 using Unity.Cinemachine;
@@ -38,6 +39,9 @@ public class KeyDoor : MonoBehaviour, IDataPersistence
     [SerializeField] private Transform center;
     [SerializeField] private Vector3 size;
     [SerializeField] private LayerMask playerLayer;
+
+    [SerializeField] protected EventReference keySpawnSFX;
+    [SerializeField] protected EventReference keyExplosionSFX;
 
     public bool isSpecialCheck = false;
 
@@ -182,6 +186,7 @@ public class KeyDoor : MonoBehaviour, IDataPersistence
         keyVisual.transform.localScale = Vector3.zero;
 
         Tween keyScaleTween = keyVisual.transform.DOScale(Vector3.one, 0.75f).SetEase(Ease.OutElastic);
+        RuntimeManager.PlayOneShot(keySpawnSFX, keyVisual.transform.position);
 
         yield return keyScaleTween.WaitForCompletion();
 
@@ -202,6 +207,7 @@ public class KeyDoor : MonoBehaviour, IDataPersistence
         yield return seq.WaitForCompletion();
 
         keyVisual.SetActive(false);
+        RuntimeManager.PlayOneShot(keyExplosionSFX, keyVisual.transform.position);
         particles.Play();
 
         foreach (UnityEngine.GameObject obj in deactivateOnOpen)

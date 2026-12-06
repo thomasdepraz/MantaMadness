@@ -229,6 +229,7 @@ MonoBehaviour:
   doorID: GOLD_DOOR_001
   requiredPickupName: GOLD_KEY
   requiredClamAmount: 0
+  requiredSunAmount: 0
   deactivateOnOpen:
   - {fileID: 38354945366684396}
   - {fileID: 3812821858017146055}
@@ -247,7 +248,28 @@ MonoBehaviour:
   lockPosition: {fileID: 7715699647162993578}
   particles: {fileID: 6345137904720865012}
   doorType: 1
-  clamText: {fileID: 0}
+  priceText: {fileID: 0}
+  checkInterval: 0
+  center: {fileID: 0}
+  size: {x: 0, y: 0, z: 0}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  keySpawnSFX:
+    Guid:
+      Data1: 1422385336
+      Data2: 1118029316
+      Data3: 2146556814
+      Data4: -2084176537
+    Path: event:/Sfx/InGame/Stingers/Stinger_Door_KeyAppear
+  keyExplosionSFX:
+    Guid:
+      Data1: 1851743997
+      Data2: 1106947047
+      Data3: -1567129440
+      Data4: -655482981
+    Path: event:/Sfx/InGame/World/Enviro/Env_Door_KeyExplode
+  isSpecialCheck: 0
 --- !u!95 &6760564074765461294
 Animator:
   serializedVersion: 7

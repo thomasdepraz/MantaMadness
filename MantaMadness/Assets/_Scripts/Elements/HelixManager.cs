@@ -40,6 +40,8 @@ public class HelixManager : MonoBehaviour, IDataPersistence
 
     private int FinishedSequenceValue => helixItems.Length;
 
+    [SerializeField] protected EventReference helixTurnSFX;
+
     private void Awake()
     {
         if (!sequenceInitialized)
@@ -231,7 +233,7 @@ public class HelixManager : MonoBehaviour, IDataPersistence
 
         currentHelix.DisableAnimation();
 
-
+        RuntimeManager.PlayOneShot(helixTurnSFX, transform.position);
         yield return currentHelix.DisableAnimationSequence();
 
         Game.Instance.player.ForceLock(true);

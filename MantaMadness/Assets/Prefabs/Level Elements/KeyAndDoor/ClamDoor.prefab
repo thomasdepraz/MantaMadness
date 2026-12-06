@@ -495,6 +495,27 @@ MonoBehaviour:
   particles: {fileID: 8294453018742660340}
   doorType: 0
   priceText: {fileID: 6925496802288920475}
+  checkInterval: 0
+  center: {fileID: 0}
+  size: {x: 0, y: 0, z: 0}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  keySpawnSFX:
+    Guid:
+      Data1: 1422385336
+      Data2: 1118029316
+      Data3: 2146556814
+      Data4: -2084176537
+    Path: event:/Sfx/InGame/Stingers/Stinger_Door_KeyAppear
+  keyExplosionSFX:
+    Guid:
+      Data1: 1851743997
+      Data2: 1106947047
+      Data3: -1567129440
+      Data4: -655482981
+    Path: event:/Sfx/InGame/World/Enviro/Env_Door_KeyExplode
+  isSpecialCheck: 0
 --- !u!95 &4647544761330348167
 Animator:
   serializedVersion: 7
@@ -872,6 +893,7 @@ MonoBehaviour:
   sequenceLoopType: 2
   beatSequenceType: 0
   useUnscaledTime: 0
+  skipCull: 0
 --- !u!1001 &598504669719647239
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1085,6 +1107,7 @@ MonoBehaviour:
   sequenceLoopType: 2
   beatSequenceType: 0
   useUnscaledTime: 0
+  skipCull: 0
 --- !u!1001 &4054729015336363842
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1218,6 +1241,7 @@ MonoBehaviour:
   sequenceLoopType: 2
   beatSequenceType: 0
   useUnscaledTime: 0
+  skipCull: 0
 --- !u!4 &4598161969657839785 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 230622717508a3b4098d907da81a2b60, type: 3}
@@ -1356,6 +1380,7 @@ MonoBehaviour:
   sequenceLoopType: 2
   beatSequenceType: 0
   useUnscaledTime: 0
+  skipCull: 0
 --- !u!4 &5439398092478747139 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 230622717508a3b4098d907da81a2b60, type: 3}
@@ -1615,6 +1640,7 @@ MonoBehaviour:
   sequenceLoopType: 2
   beatSequenceType: 0
   useUnscaledTime: 0
+  skipCull: 0
 --- !u!4 &8882306358704632146 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 230622717508a3b4098d907da81a2b60, type: 3}

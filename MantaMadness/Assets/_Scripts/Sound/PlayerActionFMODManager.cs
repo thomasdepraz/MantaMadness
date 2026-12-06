@@ -36,6 +36,7 @@ public enum PlayerActionFMOD
     DEATHELECTRIC,
     DEATHFLATTEN,
     REAVERJUMP,
+    CHANGEDIR,
 }
 
 public enum PlayerRailGrindType

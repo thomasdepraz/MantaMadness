@@ -631,6 +631,7 @@ public class MantaVisuals : MonoBehaviour
     public void ReverseGrindOnRail()
     {
         triggerAnimation("ReverseGrind");
+        PlayerActionFMODManager.Instance.PlayPlayerAction(PlayerActionFMOD.CHANGEDIR);
         reverseGrindParticles.SetVector3(targetJumpDirection, new Vector3(0,0,90));
         reverseGrindParticles.SetVector3(ReverseGrindOffset, new Vector3(0,2,0));
         reverseGrindParticles.SetFloat(ReverseGrindLifeTime, mantaController.railReversePauseTime);

@@ -77,6 +77,27 @@ MonoBehaviour:
   particles: {fileID: 7192535888011746297}
   doorType: 2
   priceText: {fileID: 4915536335090356720}
+  checkInterval: 0
+  center: {fileID: 0}
+  size: {x: 0, y: 0, z: 0}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  keySpawnSFX:
+    Guid:
+      Data1: 1422385336
+      Data2: 1118029316
+      Data3: 2146556814
+      Data4: -2084176537
+    Path: event:/Sfx/InGame/Stingers/Stinger_Door_KeyAppear
+  keyExplosionSFX:
+    Guid:
+      Data1: 1851743997
+      Data2: 1106947047
+      Data3: -1567129440
+      Data4: -655482981
+    Path: event:/Sfx/InGame/World/Enviro/Env_Door_KeyExplode
+  isSpecialCheck: 0
 --- !u!95 &9192950973104929893
 Animator:
   serializedVersion: 7
@@ -164,6 +185,7 @@ MonoBehaviour:
   sequenceLoopType: 2
   beatSequenceType: 0
   useUnscaledTime: 0
+  skipCull: 0
 --- !u!1 &2825584172807127550
 GameObject:
   m_ObjectHideFlags: 0

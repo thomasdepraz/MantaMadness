@@ -1,5 +1,5 @@
 using DG.Tweening;
-using FMOD.Studio;
+using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Cinemachine;
@@ -31,6 +31,10 @@ public class TempleDoorManager : SpecialDestructibleManager, IDataPersistence
 
     [SerializeField] private UnityEngine.GameObject door;
 
+    [SerializeField] protected EventReference crystalSpawnSFX;
+    [SerializeField] protected EventReference crystalRiseSFX;
+    [SerializeField] protected EventReference crystalActivateSFX;
+
     public void OnDestructibleDestroyed(TempleStatueDestructible destructible)
     {
         int index = destroyedCount - 1;
@@ -47,13 +51,13 @@ public class TempleDoorManager : SpecialDestructibleManager, IDataPersistence
         //cinematicCamera.gameObject.SetActive(true);
         CameraManager.Instance.BlendToCamera(cinematicCamera, blend);
         cinematicCamera.LookAt = SetTrackingTarget(statueType);
-
+        RuntimeManager.PlayOneShot(crystalRiseSFX, Camera.main.transform.position);
         yield return MoveCameraToPoint(targetPoint, camMoveDuration);
 
         yield return new WaitForSeconds(crystalDelay);
 
         ActivateCrystal(statueType);
-
+        RuntimeManager.PlayOneShot(crystalSpawnSFX, Camera.main.transform.position);
         yield return new WaitForSeconds(endDelay);
 
         if (destroyedCount >= destructibles.Count)

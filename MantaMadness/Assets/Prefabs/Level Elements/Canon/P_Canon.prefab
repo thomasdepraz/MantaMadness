@@ -585,6 +585,7 @@ MonoBehaviour:
   sequenceLoopType: 1
   beatSequenceType: 1
   useUnscaledTime: 0
+  skipCull: 0
 --- !u!1 &3013079679372100765
 GameObject:
   m_ObjectHideFlags: 0
@@ -5941,6 +5942,20 @@ MonoBehaviour:
   musicToPlay: 7
   specialWeatherType: 3
   targetCam: {fileID: 8117417749040742878}
+  canonEnterSFX:
+    Guid:
+      Data1: 519213122
+      Data2: 1151436072
+      Data3: 1144632991
+      Data4: 2014590934
+    Path: event:/Sfx/InGame/World/Enviro/Env_Canon_Enter
+  canonShootSFX:
+    Guid:
+      Data1: 1590631640
+      Data2: 1123365500
+      Data3: -1533219187
+      Data4: 1655138266
+    Path: event:/Sfx/InGame/World/Enviro/Env_Canon_Shoot
 --- !u!65 &2263393937505078331
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6081,6 +6096,7 @@ MonoBehaviour:
   sequenceLoopType: 1
   beatSequenceType: 1
   useUnscaledTime: 0
+  skipCull: 0
 --- !u!1 &6603143100467120912
 GameObject:
   m_ObjectHideFlags: 0
@@ -6678,3 +6694,4 @@ MonoBehaviour:
   sequenceLoopType: 2
   beatSequenceType: 1
   useUnscaledTime: 0
+  skipCull: 0
