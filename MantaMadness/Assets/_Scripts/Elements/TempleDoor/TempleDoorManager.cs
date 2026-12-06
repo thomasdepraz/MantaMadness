@@ -34,6 +34,8 @@ public class TempleDoorManager : SpecialDestructibleManager, IDataPersistence
     [SerializeField] protected EventReference crystalSpawnSFX;
     [SerializeField] protected EventReference crystalRiseSFX;
     [SerializeField] protected EventReference crystalActivateSFX;
+    [SerializeField] protected EventReference templeDoor_SlideOpenSFX;
+    [SerializeField] protected EventReference ctempleDoor_SlideEndSFX;
 
     public void OnDestructibleDestroyed(TempleStatueDestructible destructible)
     {
@@ -130,12 +132,12 @@ public class TempleDoorManager : SpecialDestructibleManager, IDataPersistence
         CameraManager.Instance.BlendToCamera(cinematicCamera, blend);
         cinematicCamera.LookAt = doorTrackerPoint;
 
-
-
         yield return MoveCameraToPoint(targetPoint, camMoveDuration);
         door.transform.DOLocalMoveY(door.transform.localPosition.y - 50f, 2f);
-        yield return new WaitForSeconds(2.5f);
-
+        RuntimeManager.PlayOneShot(templeDoor_SlideOpenSFX, Camera.main.transform.position);
+        yield return new WaitForSeconds(1.5f);
+        RuntimeManager.PlayOneShot(ctempleDoor_SlideEndSFX, Camera.main.transform.position);
+        yield return new WaitForSeconds(1f);
         DisableDoor();
 
     }

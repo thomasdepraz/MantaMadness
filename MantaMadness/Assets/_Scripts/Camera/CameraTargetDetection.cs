@@ -370,6 +370,7 @@ public class CameraTargetDetection : MonoBehaviour
                 {
                     validNPCTargets.Add(target);
                     npc.EnableVisual();
+
                     UIManager.Instance.dialogInteractDisplay.ToggleInterface(true);
                 }
             }

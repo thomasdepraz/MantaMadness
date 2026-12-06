@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FMODUnity;
+using System;
 using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.InputSystem.LowLevel;
@@ -12,6 +13,8 @@ public class InteractableNPC : MonoBehaviour, IDataPersistence
     [SerializeField] protected NPCDialogState[] dialogStates;
 
     [SerializeField] protected int npcState = 0;
+
+
     public int NpcState => npcState;
     public int dialogIndex = 0;
 
@@ -108,6 +111,7 @@ public class InteractableNPC : MonoBehaviour, IDataPersistence
     {
         outOfRangeVisual.SetActive(false);
         inRangeVisual.SetActive(true);
+
     }
 
     public void DisableVisual()
