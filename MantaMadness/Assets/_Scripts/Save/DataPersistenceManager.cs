@@ -42,21 +42,21 @@ public class DataPersistenceManager : MonoBehaviour
         SaveGame();
     }
 
-    private void OnApplicationPause(bool pauseStatus)
-    {
-        if (pauseStatus)
-        {
-            SaveGame();
-        }
-    }
+    //private void OnApplicationPause(bool pauseStatus)
+    //{
+    //    if (pauseStatus)
+    //    {
+    //        SaveGame();
+    //    }
+    //}
 
-    private void OnApplicationFocus(bool hasFocus)
-    {
-        if (!hasFocus)
-        {
-            SaveGame();
-        }
-    }
+    //private void OnApplicationFocus(bool hasFocus)
+    //{
+    //    if (!hasFocus)
+    //    {
+    //        SaveGame();
+    //    }
+    //}
 
     public void NewGame(bool forceNewGame = false)
     {

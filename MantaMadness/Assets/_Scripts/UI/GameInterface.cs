@@ -557,13 +557,6 @@ public class GameInterface : MonoBehaviour, IScreen
         }
     }
 
-    public void DebugToggleVisualCount(bool toggle)
-    {
-        coinUiVisual.SetActive(toggle);
-        clamUiVisual.SetActive(toggle);
-        buckieUiVisual.SetActive(toggle);
-    }
-
     public void RefreshAreaClamCount()
     {
         if (CollectibleAreaManager.CurrentArea == null)

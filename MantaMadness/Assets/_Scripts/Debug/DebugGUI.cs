@@ -118,8 +118,8 @@ public class DebugGUI : MonoBehaviour
 
         if (GUILayout.Button($"Toggle Visual Count"))
         {
-            UIManager.Instance.gameInterface.DebugToggleVisualCount(visualCountToggle);
-            visualCountToggle = !visualCountToggle;
+            UIManager.Instance.ToggleBaseInterface(visualCountToggle);
+            visualCountToggle = !visualCountToggle; 
         }
 
         if (GUILayout.Button($"Enable Fever"))

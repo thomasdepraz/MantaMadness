@@ -70,20 +70,31 @@ public class SpecialPickups : MonoBehaviour, IDataPersistence
 
     public void LoadData(GameData data)
     {
-        data.specialPickups.TryGetValue(specialPickupName, out hasBeenObtained);
+        hasBeenObtained = false;
+
+        if (data.specialPickups.TryGetValue(specialPickupName, out bool obtained))
+        {
+            hasBeenObtained = obtained;
+        }
     }
 
     public void SaveData(ref GameData data)
     {
-        if (data.specialPickups.ContainsKey(specialPickupName))
-        {
-            data.specialPickups.Remove(specialPickupName);
-        }
-        data.specialPickups.Add(specialPickupName, hasBeenObtained);
+        Debug.Log(
+            $"[PICKUP SAVE] Name: {specialPickupName} | " +
+            $"Obtained: {hasBeenObtained} | " +
+            $"Object: {gameObject.name} | " +
+            $"InstanceID: {GetInstanceID()}"
+        );
+
+        data.specialPickups[specialPickupName] = hasBeenObtained;
     }
 
     private void OnPickup(SimpleController player)
     {
+        if (hasBeenObtained) return;
+
+        hasBeenObtained = true;
 
         RuntimeManager.PlayOneShot(pickupSound, Game.Instance.player.transform.position);
 
@@ -94,15 +105,15 @@ public class SpecialPickups : MonoBehaviour, IDataPersistence
             Game.Instance.SetGameState(updateGameStateValue);
         }
 
-        hasBeenObtained = true;
-
         //Update save for door check
         GameData data = DataPersistenceManager.Instance.gameData;
 
-        if (data.specialPickups.ContainsKey(specialPickupName))
-            data.specialPickups[specialPickupName] = true;
-        else
-            data.specialPickups.Add(specialPickupName, true);
+        data.specialPickups[specialPickupName] = true;
+
+        Debug.LogWarning($"Pickup {specialPickupName} updated: {data.specialPickups[specialPickupName]}");
+
+        DataPersistenceManager.Instance.SaveGame();
+
 
         DataPersistenceManager.Instance.SaveGame();
 
