@@ -2270,6 +2270,8 @@ public class SimpleController : MonoBehaviour, IDataPersistence
 
         State = ControllerState.REAVERSURF;
 
+        PlayerActionFMODManager.Instance.PlayPlayerAction(PlayerActionFMOD.REAVERJUMP);
+
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         rb.isKinematic = true;
@@ -2366,6 +2368,8 @@ public class SimpleController : MonoBehaviour, IDataPersistence
 
     private void ReaverJump(Vector3 exitDirection)
     {
+        PlayerActionFMODManager.Instance.TryStopLoopingSound(PlayerActionFMOD.REAVERJUMP);
+
         State = ControllerState.REAVERJUMP;
 
         rb.isKinematic = false;

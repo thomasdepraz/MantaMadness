@@ -163,7 +163,10 @@ public class Car : MonoBehaviour
                 {
                     if(splineAnimate != null)
                     {
-                        Game.Instance.Respawn(out Game.Instance.m_SpawnPosition, out Game.Instance.m_SpawnRotation);
+                        if(player.IsLocked == false)
+                        {
+                            player.Kill(DeathType.FLATTEN);
+                        }
                     }
                 }
             }
